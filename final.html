@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  z-index: 2;
+}
+
+img {
+  width: 130px;
+  margin-bottom: 20px;
+}
+
+.buttons {
+  margin-top: 25px;
+  position: relative;
+  height: 140px;
+}
+
+#yes {
+  background: #22c55e;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+#no {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  min-width: 160px;      /* ensures long texts fit */
+  white-space: nowrap;    /* prevents line breaks */
+  text-align: center;
+}
+
+.heart, .panda {
+  position: fixed;
+  bottom: -30px;
+  animation: floatUp linear forwards;
+}
+
+.heart {
+  font-size: 24px;
+}
+
+.panda {
+  font-size: 42px;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <img src="https://media.tenor.com/0AVbKGY_MxMAAAAi/bear-love.gif" alt="Love Bear">
+  <h2>Will you be my Valentine?</h2>
+
+  <div class="buttons">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+</div>
+
+<!-- Local background music -->
+<audio id="music" src="ranga.mp3" autoplay loop></audio>
+
+<script>
+let yesSize = 20;
+let noIndex = 0;
+
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+
+const noTexts = [
+  "Are you sure 😏",
+  "Think again 😏",
+  "Think again sundari 😏",
+  "Hyaaaaa babeee 😭",
+  "Chupchap yes click gara 😘",
+  "Yes tho na 😘",
+  "Come on cutie ❤️"
+];
+
+// No button stays fixed, only text changes
+noBtn.addEventListener("click", () => {
+  noBtn.innerText = noTexts[noIndex];
+  noIndex = (noIndex + 1) % noTexts.length;
+
+  // Grow Yes button smoothly
+  yesSize = Math.min(yesSize + 8, 60);
+  yesBtn.style.fontSize = yesSize + "px";
+  yesBtn.style.transform = `scale(${1 + yesSize/120})`;
+});
+
+yesBtn.addEventListener("click", () => {
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      font-family:Arial;
+    ">
+      <h1 style="color:#ec4899;">for my gorgeous sundari girlfriend 😘😘</h1>
+      <p style="font-size:22px;">
+        I loveeee youuuuu very very very much babeeeee ❤️😭
+      </p>
+      <p style="font-size:24px; font-weight:bold;">
+        Can you be my babeee forever 😘😘
+      </p>
+    </div>
+  `;
+});
+
+// ❤️ hearts & 🐼❤️ pandas floating
+setInterval(() => {
+  const elem = document.createElement("div");
+  const isPanda = Math.random() < 0.35;
+  elem.className = isPanda ? "panda" : "heart";
+  elem.innerText = isPanda ? "🐼❤️" : "❤️";
+  elem.style.left = Math.random() * 100 + "vw";
+  elem.style.animationDuration = (5 + Math.random()*4) + "s";
+  document.body.appendChild(elem);
+  setTimeout(() => elem.remove(), 9000);
+}, 450);
+</script>
+
+</body>
+</html>
